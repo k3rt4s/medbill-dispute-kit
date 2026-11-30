@@ -1,4 +1,4 @@
 # PyMuPDF reads PDFs; openai supports the optional cloud pipeline.
 # Standard-library-only helpers do not need either dependency.
-openai==3.40.0
-pymupdf==2.0
+openai==3.57.0
+pymupdf==2.1
