@@ -252,6 +252,16 @@ def test_multiple_filings_are_rejected(monkeypatch: pytest.MonkeyPatch, tmp_path
         parser.parse_xml(duplicate)
 
 
+def test_doctype_and_entity_declarations_are_rejected(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Reject DTDs and entity declarations, which a real IRS filing never carries."""
+    parser = parser_with_roots(monkeypatch, tmp_path)
+    hostile = b'<?xml version="1.0"?><!DOCTYPE Return [<!ENTITY a "aaaa">]><Return>&a;</Return>'
+    with pytest.raises(ValueError, match="DOCTYPE or ENTITY"):
+        parser.parse_xml(hostile)
+    with pytest.raises(ValueError, match="DOCTYPE or ENTITY"):
+        parser.parse_xml(hostile.decode())
+
+
 def write_pdf(tmp_path: Path) -> Path:
     """Create a selectable-text synthetic PDF for the offline PDF dry-run path."""
     path = tmp_path / "synthetic_990.pdf"

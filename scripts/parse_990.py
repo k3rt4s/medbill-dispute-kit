@@ -16,6 +16,7 @@ import re
 import sys
 from typing import Any
 import urllib.request
+from xml.parsers import expat
 import xml.etree.ElementTree as ET
 
 HEALTH_ROOT = Path(os.environ.get("HEALTHBILLS_ROOT") or (Path.home() / "Health_Bills"))
@@ -151,10 +152,26 @@ def top_compensation(core: ET.Element | None) -> dict[str, Any]:
     return field(result[:5], COMPENSATION_REF)
 
 
+def refuse_dtd(data: bytes | str) -> None:
+    """Reject a DOCTYPE or ENTITY declaration, which a real IRS filing never carries."""
+    checker = expat.ParserCreate()
+
+    def refuse(*_args: object) -> None:
+        raise ValueError("XML input with a DOCTYPE or ENTITY declaration is not accepted")
+
+    checker.StartDoctypeDeclHandler = refuse
+    checker.EntityDeclHandler = refuse
+    try:
+        checker.Parse(data, True)
+    except expat.ExpatError:
+        pass  # malformed XML is reported by the real parse that follows
+
+
 def parse_xml(data: bytes | str) -> dict[str, Any]:
     """Extract a single supplied filing, preserving missing or ambiguous scalars."""
     if len(data) > MAX_INPUT_BYTES:
         raise ValueError("XML input exceeds the 25 MiB limit")
+    refuse_dtd(data)
     root = ET.fromstring(data)
     # ElementTree never fetches external entities; local-name paths accept the
     # default IRS namespace and namespace-free synthetic fixtures identically.
