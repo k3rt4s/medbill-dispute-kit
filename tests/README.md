@@ -1,6 +1,6 @@
 # tests/
 
-Pytest suite for the optional helper scripts, currently covering the tracker-CSV validator against conforming and non-conforming fixtures.
+Pytest suite for the optional helper scripts, covering the tracker-CSV validator, dispute-reply classifier, deduplication rules, DOI portal extraction, Ollama routing, Form 990 and SBC parsing, and the synthetic sample bills.
 
 <!-- BEGIN CONTENTS (auto-generated, do not edit by hand) -->
 

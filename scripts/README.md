@@ -5,6 +5,15 @@ Optional Python helpers for the medbill-dispute-kit: generic, dependency-free to
 1. **Generic, instruction-only helpers** that anyone can run against any tracker CSV. (`validate_tracker.py`, `deadline_watch.py`.) No third-party dependencies, no API keys.
 2. **A local-ops pipeline** for the workstation use case where the patient drops mail into an `inbox/` folder and the scripts route, OCR, match, and draft dispute letters automatically. This pipeline uses local Ollama (gemma3:4b for vision, qwen3:8b for text) for OCR, classification, field extraction and drafting; nothing leaves the machine. It expects a specific folder layout under a personal `Health_Bills/` directory.
 
+## On this page
+
+- [Generic helpers](#generic-helpers)
+- [Local-ops pipeline](#local-ops-pipeline-workstation-specific)
+- [Workstation configuration](#workstation-configuration-kit_configtoml)
+- [Privacy notes](#privacy-notes)
+- [Requirements](#requirements)
+- [When to extend](#when-to-extend)
+
 ## Generic helpers
 
 ### `validate_tracker.py`
