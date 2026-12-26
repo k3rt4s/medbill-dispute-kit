@@ -12,5 +12,6 @@ Pytest suite for the optional helper scripts, covering the tracker-CSV validator
 - [test_parse_sbc.py](test_parse_sbc.py): test_parse_sbc.py, verify deterministic SBC parsing with fictional text-layer fixtures.
 - [test_sample_bills.py](test_sample_bills.py): Regress synthetic bill fixtures, schema conformance, and identifier guards.
 - [test_validate_tracker.py](test_validate_tracker.py): Tests for scripts/validate_tracker.py.
+- [test_ollama_route.py](test_ollama_route.py): Tests that the Ollama-routed scripts tolerate a leading <think> block and build a local client, with no model call.
 
 <!-- END CONTENTS -->

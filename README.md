@@ -30,6 +30,7 @@ The ruleset is built primarily from Marshall Allen's *Never Pay the First Bill* 
 - [SECURITY.md](SECURITY.md): The repository has two trust models.
 - [THEORY.md](THEORY.md): What a session needs to believe before it changes this kit.
 - [USER_STORIES.md](USER_STORIES.md): This is the user-value master for medbill-dispute-kit, the personas and stories that sit above BUILD_PLAN.md and define who the kit serves and what outcomes they need.
+- [evals/](evals/)
 
 <!-- END CONTENTS -->
 
